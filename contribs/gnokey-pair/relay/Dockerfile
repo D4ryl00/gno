@@ -20,4 +20,7 @@ WORKDIR /data
 EXPOSE 4000
 
 # No --usage-db: the relay keeps no usage records.
-CMD ["twist", "--log-format=text", "wormhole-mailbox", "--port", "tcp:4000", "--channel-db", "/data/relay.sqlite"]
+# --blur-usage turns off the server's request logging, which otherwise writes
+# every client's address (from X-Real-IP behind a proxy) to the log. Without
+# --usage-db there are no access times for it to blur.
+CMD ["twist", "--log-format=text", "wormhole-mailbox", "--port", "tcp:4000", "--channel-db", "/data/relay.sqlite", "--blur-usage=3600"]

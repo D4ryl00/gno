@@ -81,7 +81,7 @@ Or in a Python venv:
 ```sh
 python3 -m venv wormhole-relay
 wormhole-relay/bin/pip install magic-wormhole-mailbox-server==0.8.0
-wormhole-relay/bin/twist wormhole-mailbox --port tcp:4000 --channel-db relay.sqlite
+wormhole-relay/bin/twist wormhole-mailbox --port tcp:4000 --channel-db relay.sqlite --blur-usage=3600
 ```
 
 Either serves `ws://<host>:4000/v1`; put it behind a TLS proxy for `wss://`. Then
